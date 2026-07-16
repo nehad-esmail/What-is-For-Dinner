@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Website Icon -->
+    <link rel="icon" href="./Images/favicon.png" type="image/png" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <!-- Fontawesome Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Main CSS File -->
+    <link rel="stylesheet" href="./css/main.css">
+    <!-- Media query CSS file -->
+    <link rel="stylesheet" href="./css/media.css">
+    <title>What's For Dinner</title>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#meals-action-btn" data-bs-offse="80" data-bs-smooth-scroll="true"
+    class="scrollspy-example" tabindex="0">
+    <!-- Navbar -->
+    <header id="header" class="w-100 bg-white border-bottom border-1 border-orange-100">
+        <nav class="navbar navbar-expand-md border-bottom-0 py-0 w-100">
+            <div class="container py-3 px-4 mx-auto">
+                <!-- Logo -->
+                <div class="navbar-brand p-0 m-0 d-flex align-items-center">
+                    <div
+                        class="logo-cont bg-color-primary rounded-12 mr-12 d-flex justify-content-center align-items-center">
+                        <i class="fa-solid fa-utensils text-white fs-md-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="fs-xs-18 fs-md-4 fw-bold lh-sm text-gray-900 mb-0">
+                            What's For Dinner
+                        </h1>
+                        <p class="fs-xs-12 fs-md-14 fw-normal text-gray-500 mb-0">
+                            Your daily meal inspiration
+                        </p>
+                    </div>
+                </div>
+                <!-- Mobile Toggler -->
+                <button class="navbar-toggler border-0 shadow-none p-0 d-md-none" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars fs-4 text-gray-600"></i>
+                </button>
+                <!-- Right Side -->
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <div
+                        class="collapse-items d-md-flex flex-column flex-md-row align-items-md-center align-items-start mt-3 mt-md-0 py-3 py-md-0">
+                        <button type="button"
+                            class="border-0 bg-transparent p-0 fs-md-5 text-gray-600 mb-3 mb-md-0 d-flex align-items-center d-md-block">
+                            <i class="fa-solid fa-bookmark mr-12"></i>
+                            <span class="d-md-none fs-md-6 fw-normal lh-base text-gray-600">Saved Recipes</span>
+                        </button>
+                        <button type="button"
+                            class="border-0 bg-transparent p-0 fs-md-5 text-gray-600 mb-3 mb-md-0 d-flex align-items-center d-md-block">
+                            <i class="fa-solid fa-clock-rotate-left mr-12"></i>
+                            <span class="d-md-none fs-md-6 fw-normal lh-base text-gray-600">Recent</span>
+                        </button>
+                        <button type="button"
+                            class="border-0 bg-transparent p-0 fs-md-5 text-gray-600 mb-3 mb-md-0 d-flex align-items-center d-md-block">
+                            <i class="fa-solid fa-gear mr-12"></i>
+                            <span class="d-md-none fs-md-6 fw-normal lh-base text-gray-600">Settings</span>
+                        </button>
+                        <div class="profile-cont d-flex align-items-center d-lg-block flex-shrink-0">
+                            <div class="img-cont rounded-circle">
+                                <img src="./Images/Avatar.jpeg" class="w-100 rounded-circle d-block"
+                                    alt="Profile Avatar">
+                            </div>
+                            <span class="d-md-none fs-md-6 fw-normal lh-base text-gray-600">Profile</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Main Section -->
+    <main id="main-content" class="custom-padding">
+        <div id="mealsCont" class="container mx-lg-auto overflow-hidden">
+            <div class="row g-0 bg-white min-vh-100">
+                <div class="col-12 col-xl-5">
+                    <div class="position-relative h-100">
+                        <img id="mealImg" src="./Images/Lasagna-Bolognese.jpg" class="w-100 h-100 object-fit-cover"
+                            alt="Lasagna Bolognese dish">
+                        <div class="rating-tag position-absolute bg-white rounded-pill px-3 py-2">
+                            <div class="d-flex align-items-center">
+                                <i class="fa-solid fa-star text-yellow-400 fs-xs-14 fs-md-6 me-2"></i>
+                                <span id="rating" class="fs-xs-14 fs-md-6 fw-semibold text-gray-900 me-2">4.9</span>
+                                <div class="fs-xs-12 fs-md-14 fw-normal text-gray-500">
+                                    (<span id="reviews">478</span> reviews)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meal-info bg-white position-absolute p-3 p-md-4 rounded-4">
+                            <div class="d-grid gap-3">
+                                <div class="text-center">
+                                    <i class="fa-solid fa-clock fs-md-4 fs-xs-18 text-orange-500"></i>
+                                    <p class="m-0 fs-xs-12 fs-md-14 fw-normal text-gray-500">Prep Time</p>
+                                    <p id="prepTime" class="m-0 fs-xs-14 fs-md-6 lh-base fw-bold text-gray-900">30 min
+                                    </p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fa-solid fa-fire-burner fs-md-4 fs-xs-18 text-red-500"></i>
+                                    <p class="m-0 fs-xs-12 fs-md-14 fw-normal text-gray-500">Cook Time</p>
+                                    <p id="cookTime" class="m-0 fs-md-6 fs-xs-14 lh-base fw-bold text-gray-900">90 min
+                                    </p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fa-solid fa-users fs-md-4 fs-xs-18 text-blue-500"></i>
+                                    <p class="m-0 fs-xs-12 fs-md-14 fw-normal text-gray-500">Servings</p>
+                                    <p id="servings" class="m-0 fs-md-6 fs-xs-14 lh-base fw-bold text-gray-900">4 people
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-xl-7">
+                    <div class="meal-details overflow-y-auto scrollbar w-100 h-100">
+                        <div
+                            class="meal-header d-flex flex-lg-row flex-column align-items-lg-center justify-content-lg-between mb-4">
+                            <div class="order-2 order-lg-1">
+                                <div class="d-flex align-items-center mb-12">
+                                    <span id="difficulty"
+                                        class="text-green-700 bg-green-100 rounded-pill py-1 px-12 mr-12 fs-xs-12 fs-md-12 fw-semibold">Intermediate</span>
+                                    <span id="category"
+                                        class="text-blue-700 bg-blue-100 rounded-pill py-1 px-12 fs-xs-12 fs-md-12 fw-semibold">Italian</span>
+                                </div>
+                                <h3 id="mealName" class="fs-md-36 fs-xs-24 fw-bold text-gray-900">Lasagna Bolognese</h3>
+                                <p id="mealDescription" class="fs-md-18 fs-xs-14 fw-normal text-gray-600 mb-0">Layered
+                                    Italian pasta with
+                                    rich meat sauce and
+                                    béchamel</p>
+                            </div>
+                            <div class="order-1 order-lg-2 align-self-end">
+                                <button class="text-orange-600 bg-orange-100 fs-md-6 border-0 me-2 p-0">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+                                <button class="text-orange-600 bg-orange-100 fs-md-6 border-0 p-0">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="extendedTimeAlert">
+                            <div class="alert p-3 rounded-3 mb-4">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-triangle-exclamation text-red-500 fs-md-5 mr-12"></i>
+                                    <div>
+                                        <p class="mb-0 text-red-800 fs-md-6 fs-xs-14 fw-semibold">Extended Preparation
+                                            Time</p>
+                                        <p class="mb-0 text-red-600 fs-md-14 fs-xs-12 fw-normal">This recipe requires
+                                            more than 45 minutes
+                                            to
+                                            prepare. Plan accordingly!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- NAVS AND TABS -->
+                        <div class="navs-tabs p-3 border-bottom border-1 mb-4">
+                            <ul class="nav nav-pills d-grid" id="pills-tab" role="tablist">
+                                <li class="nav-item d-flex align-items-center justify-content-center"
+                                    role="presentation">
+                                    <button class="nav-link d-flex align-items-center justify-content-between active"
+                                        id="pills-ingredients-tab" data-bs-toggle="pill"
+                                        data-bs-target="#pills-ingredients" type="button" role="tab"
+                                        aria-controls="pills-ingredients" aria-selected="true">
+                                        <i class="fa-solid fa-list-check me-lg-2 me-1 fs-md-6 fs-xs-12"></i>
+                                        <span class="fs-md-6 fs-xs-12 lh-base fw-semibold">Ingredients</span>
+                                    </button>
+                                </li>
+                                <li class="nav-item d-flex align-items-center justify-content-center"
+                                    role="presentation">
+                                    <button class="nav-link d-flex align-items-center justify-content-between"
+                                        id="pills-instructions-tab" data-bs-toggle="pill"
+                                        data-bs-target="#pills-instructions" type="button" role="tab"
+                                        aria-controls="pills-instructions" aria-selected="false">
+                                        <i class="fa-solid fa-book-open me-lg-2 me-1 fs-md-6 fs-xs-12"></i>
+                                        <span class="fs-md-6 fs-xs-12 lh-base fw-semibold">Instructions</span>
+                                    </button>
+                                </li>
+                                <li class="nav-item d-flex align-items-center justify-content-center"
+                                    role="presentation">
+                                    <button class="nav-link d-flex align-items-center justify-content-between"
+                                        id="pills-nutrition-tab" data-bs-toggle="pill" data-bs-target="#pills-nutrition"
+                                        type="button" role="tab" aria-controls="pills-nutrition" aria-selected="false">
+                                        <i class="fa-solid fa-chart-pie me-lg-2 me-1 fs-md-6 fs-xs-12"></i>
+                                        <span class="fs-md-6 fs-xs-12 lh-base fw-semibold">Nutrition</span>
+                                    </button>
+                                </li>
+                                <li class="nav-item d-flex align-items-center justify-content-center"
+                                    role="presentation">
+                                    <button class="nav-link d-flex align-items-center justify-content-between"
+                                        id="pills-tips-tab" data-bs-toggle="pill" data-bs-target="#pills-tips"
+                                        type="button" role="tab" aria-controls="pills-tips" aria-selected="false">
+                                        <i class="fa-solid fa-lightbulb me-lg-2 me-1 fs-md-6 fs-xs-12"></i>
+                                        <span class="fs-md-6 fs-xs-12 lh-base fw-semibold">Chef's Tips</span>
+                                    </button>
+                                </li>
+
+                            </ul>
+                        </div>
+                        <div class="tab-content" id="pills-tabContent">
+                            <div class="tab-pane show active" id="pills-ingredients" role="tabpanel"
+                                aria-labelledby="pills-ingredients-tab" tabindex="0">
+                                <div id="ingredientsTab" class="scrollbar p-4 rounded-4 overflow-y-auto h-350">
+                                    <ul class="list-unstyled">
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                1</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">12 lasagna
+                                                sheets</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                2</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">500g ground
+                                                beef</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                3</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">400g canned
+                                                tomatoes</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                4</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">1 onion, diced</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                5</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">2 carrots,
+                                                diced</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                6</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">500ml béchamel
+                                                sauce</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                7</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">200g mozzarella,
+                                                grated</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                8</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">100g parmesan
+                                                cheese</span>
+                                        </li>
+                                        <li class="d-flex align-items-center mb-12">
+                                            <div
+                                                class="item-num rounded-circle bg-orange-500 d-flex align-items-center justify-content-center text-white fs-md-12 fw-bold mr-12">
+                                                9</div>
+                                            <span class="fs-md-6 lh-base fw-normal text-gray-700">Fresh basil</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="pills-instructions" role="tabpanel"
+                                aria-labelledby="pills-profile-tab" tabindex="0">
+                                <div id="instructions-tab" class="scrollbar overflow-y-auto h-350">
+                                    <div id="instructionsList">
+                                        <div class="d-flex mb-4">
+                                            <div
+                                                class="list-item-num me-3 bg-orange-500 fs-md-5 fw-bold text-white rounded-4 d-flex flex-shrink-0 align-items-center justify-content-center">
+                                                1</div>
+                                            <div>
+                                                <p class="fs-md-6 lh-base fw-normal text-gray-700 mb-0 pt-2">Cook ground
+                                                    beef with
+                                                    onion and
+                                                    carrots until browned. Add tomatoes and simmer for 30 minutes.</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex mb-4">
+                                            <div
+                                                class="list-item-num me-3 bg-orange-500 fs-md-5 fw-bold text-white rounded-4 d-flex flex-shrink-0 align-items-center justify-content-center">
+                                                2</div>
+                                            <div>
+                                                <p class="fs-md-6 lh-base fw-normal text-gray-700 mb-0 pt-2">Cook
+                                                    lasagna sheets
+                                                    according to
+                                                    package directions. Drain and set aside.</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex mb-4">
+                                            <div
+                                                class="list-item-num me-3 bg-orange-500 fs-md-5 fw-bold text-white rounded-4 d-flex flex-shrink-0 align-items-center justify-content-center">
+                                                3</div>
+                                            <div>
+                                                <p class="fs-md-6 lh-base fw-normal text-gray-700 mb-0 pt-2">Preheat
+                                                    oven to 180°C
+                                                    (350°F).</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex mb-4">
+                                            <div
+                                                class="list-item-num me-3 bg-orange-500 fs-md-5 fw-bold text-white rounded-4 d-flex flex-shrink-0 align-items-center justify-content-center">
+                                                4</div>
+                                            <div>
+                                                <p class="fs-md-6 lh-base fw-normal text-gray-700 mb-0 pt-2">In a baking
+                                                    dish,
+                                                    layer:
+                                                    meat sauce,
+                                                    lasagna sheets, béchamel sauce. Repeat 3-4 times.</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex mb-4">
+                                            <div
+                                                class="list-item-num me-3 bg-orange-500 fs-md-5 fw-bold text-white rounded-4 d-flex flex-shrink-0 align-items-center justify-content-center">
+                                                5</div>
+                                            <div>
+                                                <p class="fs-md-6 lh-base fw-normal text-gray-700 mb-0 pt-2">Top final
+                                                    layer with
+                                                    béchamel,
+                                                    mozzarella, and parmesan cheese.</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div
+                                                class="list-item-num me-3 bg-orange-500 fs-md-5 fw-bold text-white rounded-4 d-flex flex-shrink-0 align-items-center justify-content-center">
+                                                6</div>
+                                            <div>
+                                                <p class="fs-md-6 lh-base fw-normal text-gray-700 mb-0 pt-2">Bake for 45
+                                                    minutes
+                                                    until
+                                                    golden and
+                                                    bubbly. Let rest 10 minutes before serving.</p>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="pills-nutrition" role="tabpanel"
+                                aria-labelledby="pills-nutrition-tab" tabindex="0">
+                                <div id="nutritionTab" class="scrollbar overflow-y-auto h-350">
+                                    <div id="nutritionTabGrid" class="d-grid">
+                                        <div
+                                            class="nutrition-card d-flex align-items-center justify-content-between p-3">
+                                            <div class="d-flex align-items-center">
+                                                <div
+                                                    class="nutrition-icon d-flex align-items-center justify-content-center mr-12 bg-orange-100 rounded-3">
+                                                    <i class="fa-solid fa-fire text-orange-600 lh-base"></i>
+                                                </div>
+                                                <span
+                                                    class="fs-md-6 fs-xs-12 fw-medium lh-base text-gray-700">Calories</span>
+                                            </div>
+                                            <span class="fs-md-5 fs-xs-16 fw-bold text-gray-900">680 kcal</span>
+                                        </div>
+                                        <div
+                                            class="nutrition-card d-flex align-items-center justify-content-between p-3">
+                                            <div class="d-flex align-items-center">
+                                                <div
+                                                    class="nutrition-icon d-flex align-items-center justify-content-center mr-12 bg-blue-100 rounded-3">
+                                                    <i class="fa-solid fa-dumbbell text-blue-600 lh-base"></i>
+                                                </div>
+                                                <span
+                                                    class="fs-md-6 fs-xs-12 fw-medium lh-base text-gray-700">Protein</span>
+                                            </div>
+                                            <span class="fs-md-5 fs-xs-16 fw-bold text-gray-900">42g</span>
+                                        </div>
+                                        <div
+                                            class="nutrition-card d-flex align-items-center justify-content-between p-3">
+                                            <div class="d-flex align-items-center">
+                                                <div
+                                                    class="nutrition-icon d-flex align-items-center justify-content-center mr-12 bg-yellow-100 rounded-3">
+                                                    <i class="fa-solid fa-wheat-awn text-yellow-600 lh-base"></i>
+                                                </div>
+                                                <span
+                                                    class="fs-md-6 fs-xs-12 fw-medium lh-base text-gray-700">Carbohydrates</span>
+                                            </div>
+                                            <span class="fs-md-5 fs-xs-16 fw-bold text-gray-900">58g</span>
+                                        </div>
+                                        <div
+                                            class="nutrition-card d-flex align-items-center justify-content-between p-3">
+                                            <div class="d-flex align-items-center">
+                                                <div
+                                                    class="nutrition-icon d-flex align-items-center justify-content-center mr-12 bg-red-100 rounded-3">
+                                                    <i class="fa-solid fa-droplet text-red-600 lh-base"></i>
+                                                </div>
+                                                <span
+                                                    class="fs-md-6 fs-xs-12 fw-medium lh-base text-gray-700">Fat</span>
+                                            </div>
+                                            <span class="fs-md-5 fs-xs-16 fw-bold text-gray-900">28g</span>
+                                        </div>
+                                        <div
+                                            class="nutrition-card d-flex align-items-center justify-content-between p-3">
+                                            <div class="d-flex align-items-center">
+                                                <div
+                                                    class="nutrition-icon d-flex align-items-center justify-content-center mr-12 bg-green-100 rounded-3">
+                                                    <i class="fa-solid fa-seedling text-green-600 lh-base"></i>
+                                                </div>
+                                                <span
+                                                    class="fs-md-6 fs-xs-12 fw-medium lh-base text-gray-700">Fiber</span>
+                                            </div>
+                                            <span class="fs-md-5 fs-xs-16 fw-bold text-gray-900">6g</span>
+                                        </div>
+                                        <div
+                                            class="nutrition-card d-flex align-items-center justify-content-between p-3">
+                                            <div class="d-flex align-items-center">
+                                                <div
+                                                    class="nutrition-icon d-flex align-items-center justify-content-center mr-12 bg-pink-100 rounded-3">
+                                                    <i class="fa-solid fa-cube text-pink-600 lh-base"></i>
+                                                </div>
+                                                <span
+                                                    class="fs-md-6 fs-xs-12 fw-medium lh-base text-gray-700">Sodium</span>
+                                            </div>
+                                            <span class="fs-md-5 fs-xs-16 fw-bold text-gray-900">920mg</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="pills-tips" role="tabpanel" aria-labelledby="pills-tips-tab"
+                                tabindex="0">
+                                <div id="tips-tab" class="scrollbar overflow-y-auto h-350">
+                                    <div id="tipsList">
+                                        <div class="tips-card p-3 rounded-3 mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i
+                                                    class="fa-solid fa-circle-check text-amber-600 fs-md-5 lh-base mr-12"></i>
+                                                <p class="mb-0 text-gray-700 fs-md-6 fw-normal lh-base">Make bolognese
+                                                    sauce a day
+                                                    ahead for better
+                                                    flavor</p>
+                                            </div>
+
+                                        </div>
+                                        <div class="tips-card p-3 rounded-3 mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i
+                                                    class="fa-solid fa-circle-check text-amber-600 fs-md-5 lh-base mr-12"></i>
+                                                <p class="mb-0 text-gray-700 fs-md-6 fw-normal lh-base">Don't skip the
+                                                    resting time
+                                                    after baking
+                                                </p>
+                                            </div>
+
+                                        </div>
+                                        <div class="tips-card p-3 rounded-3 mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <i
+                                                    class="fa-solid fa-circle-check text-amber-600 fs-md-5 lh-base mr-12"></i>
+                                                <p class="mb-0 text-gray-700 fs-md-6 fw-normal lh-base">Use fresh pasta
+                                                    sheets for
+                                                    best
+                                                    texture</p>
+                                            </div>
+
+                                        </div>
+                                        <div class="tips-card p-3 rounded-3">
+                                            <div class="d-flex align-items-center">
+                                                <i
+                                                    class="fa-solid fa-circle-check text-amber-600 fs-md-5 lh-base mr-12"></i>
+                                                <p class="mb-0 text-gray-700 fs-md-6 fw-normal lh-base">Freeze leftovers
+                                                    in
+                                                    individual
+                                                    portions</p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="meals-action pt-4 border-top border-1">
+                            <button onclick="generateRandomMeal()" id="meals-action-btn" type="button"
+                                class="border-0 px-3 py-2 px-md-4 text-white d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-rotate fs-xs-12 fs-md-14 me-2"></i>
+                                <span class="fs-md-6 fs-xs-14 lh-base fw-semibold">Try Another Recipe</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
